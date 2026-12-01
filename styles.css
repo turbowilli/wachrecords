@@ -87,3 +87,19 @@
 .event-details h3{font:400 clamp(1.45rem,2.8vw,2.2rem)/1.12 Georgia,serif;margin:0 0 6px}
 .event-details p{margin:0;font-size:.95rem}
 @media(max-width:600px){.event-item{grid-template-columns:1fr;gap:8px;padding:20px 0}}
+
+
+/* Porträt auf der Über-mich-Seite */
+.page-hero:has(.about-portrait){display:grid;grid-template-columns:minmax(0,1fr) 260px;column-gap:clamp(35px,7vw,100px);align-items:center;max-width:1180px}
+.page-hero:has(.about-portrait) .section-kicker,
+.page-hero:has(.about-portrait) .page-title,
+.page-hero:has(.about-portrait)>p{grid-column:1}
+.page-hero .about-portrait{grid-column:2;grid-row:1 / span 3;width:100%;max-width:260px;margin:0;justify-self:end}
+.about-portrait img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:2px}
+@media(max-width:800px){
+  .page-hero:has(.about-portrait){grid-template-columns:1fr;gap:12px}
+  .page-hero:has(.about-portrait) .section-kicker,
+  .page-hero:has(.about-portrait) .page-title,
+  .page-hero:has(.about-portrait)>p{grid-column:1}
+  .page-hero .about-portrait{grid-column:1;grid-row:auto;width:min(58%,230px);justify-self:start;margin-top:12px}
+}
